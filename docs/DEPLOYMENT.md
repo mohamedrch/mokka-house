@@ -30,13 +30,16 @@ would not run in the function.
 
 ## 3. Environment variables (Netlify → Site configuration → Environment variables)
 
-| Variable | Scope | Value |
-|---|---|---|
-| `NODE_ENV` | **Functions only** | `production` (don't set it for Builds, or dev dependencies won't install) |
-| `MONGODB_URI` | Functions | Atlas connection string |
-| `JWT_SECRET` | Functions | ≥ 32 random chars: `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"` |
-| `PUBLIC_MENU_URL` | Functions | `https://<your-site>.netlify.app` (or your custom domain) — encoded in the QR code |
-| `TRUST_PROXY` | Functions | `true` |
+| Variable | Value |
+|---|---|
+| `MONGODB_URI` | Atlas connection string |
+| `JWT_SECRET` | ≥ 32 random chars: `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"` |
+| `PUBLIC_MENU_URL` | `https://<your-site>.netlify.app` (or your custom domain) — encoded in the QR code |
+| `TRUST_PROXY` | `true` |
+
+Do **not** set `NODE_ENV` on Netlify: on the free plan variables also apply to the build, and
+`NODE_ENV=production` would skip the dev dependencies needed to build. The function sets
+`NODE_ENV=production` itself before loading the API.
 
 The API refuses to start in production when `MONGODB_URI`, `JWT_SECRET` or `PUBLIC_MENU_URL` are missing or unsafe
 (e.g. a localhost QR URL). Redeploy after changing variables.
