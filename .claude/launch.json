@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mokka-dev",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["concurrently", "-k", "-n", "api,web", "npm run dev -w server", "npm run dev -w client -- --port 5174 --strictPort"],
+      "port": 5174
+    }
+  ]
+}
