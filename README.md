@@ -35,9 +35,10 @@ The owner manages everything from a protected admin dashboard.
 |---|---|
 | Frontend | React 18, TypeScript, Vite, Tailwind CSS, React Router, React Hook Form, Zod |
 | Backend | Node.js, Express 5, MongoDB, Mongoose, Zod, JWT (httpOnly cookie), bcrypt, Helmet, rate limiting |
-| Media | Multer (memory) + Sharp (validation, EXIF stripping, WebP, thumbnails) |
+| Media | Multer (memory) + Sharp (validation, EXIF stripping, WebP, thumbnails), stored in MongoDB |
 | QR | `qrcode` (server-side, error-correction level Q) |
 | Tests | Vitest + Supertest + mongodb-memory-server |
+| Hosting | Netlify (static site + Express as a serverless function) + MongoDB Atlas |
 
 ## Project structure
 
@@ -55,13 +56,15 @@ The owner manages everything from a protected admin dashboard.
 │   ├── src/
 │   │   ├── config/env.ts      Validated environment (fails fast in production)
 │   │   ├── db/connect.ts      MongoDB connection (+ embedded dev database)
-│   │   ├── models/            Category, Product, Settings, AdminUser, localized (translation model)
+│   │   ├── models/            Category, Product, Settings, AdminUser, Media, localized (translation model)
 │   │   ├── routes/            public, auth, admin (stats, settings, uploads, QR), products, categories
-│   │   ├── services/          images (sharp), qr (codes + poster)
+│   │   ├── services/          images (sharp → MongoDB), qr (codes + poster)
 │   │   ├── validation/        Zod request schemas
 │   │   └── seed/              Demo data + seed script
 │   ├── tests/api.test.ts      Integration tests
 │   └── .env.example
+├── netlify/functions/api.mjs  Express API wrapped as a Netlify Function
+├── netlify.toml               Build, function and redirect config
 └── docs/                      API.md, DEPLOYMENT.md
 ```
 
@@ -96,6 +99,8 @@ password or anything under 12 characters when `NODE_ENV=production`.
 npm run seed                     # reset categories/products/settings to the demo menu, create/update admin
 npm run seed:keep                # only add missing demo records
 npm run seed:admin               # only create/update the admin account (e.g. to reset a password)
+npm run seed:remote              # load the demo menu into the database in server/.env.remote (e.g. Atlas)
+npm run seed:remote:admin        # create that database's admin; prompts for email + hidden password
 ```
 
 > With the embedded database, stop `npm run dev` before `npm run seed`, or the seed connects to the running instance automatically.

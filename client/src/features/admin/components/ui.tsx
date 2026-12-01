@@ -157,7 +157,7 @@ export function ImageUpload({
   const upload = async (file?: File) => {
     if (!file) return;
     setError(null);
-    if (file.size > 8 * 1024 * 1024) return setError('Image is too large (max 8 MB).');
+    if (file.size > 4 * 1024 * 1024) return setError('Image is too large (max 4 MB). Export it smaller, e.g. 2000 px wide.');
     setBusy(true);
     try {
       const { image } = await api.uploadImage(file, kind);
@@ -190,7 +190,7 @@ export function ImageUpload({
         </div>
         <div className="min-w-0 flex-1 text-sm">
           <p className="text-muted">
-            {busy ? 'Uploading and optimizing…' : 'JPEG, PNG, WebP or AVIF · max 8 MB · min 200 px. Drop a file here or browse.'}
+            {busy ? 'Uploading and optimizing…' : 'JPEG, PNG, WebP or AVIF · max 4 MB · min 200 px. Drop a file here or browse.'}
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
             <button type="button" className="btn-secondary !px-3 !py-1.5 text-xs" onClick={() => input.current?.click()} disabled={busy}>

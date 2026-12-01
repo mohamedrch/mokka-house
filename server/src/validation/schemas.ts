@@ -21,7 +21,7 @@ const imagePath = z
   .string()
   .trim()
   .max(500)
-  .refine((v) => v === '' || v.startsWith('/uploads/') || /^https:\/\//.test(v), 'Invalid image URL')
+  .refine((v) => v === '' || v.startsWith('/api/media/') || /^https:\/\//.test(v), 'Invalid image URL')
   .default('');
 
 export const sizeInput = z.object({

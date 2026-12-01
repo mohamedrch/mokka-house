@@ -1,12 +1,12 @@
 node_modules
 dist
 .env
-.env.local
-server/uploads/*
-!server/uploads/.gitkeep
+.env.*
+!.env.example
 server/.data
 *.log
 .DS_Store
 coverage
 .claude/settings.local.json
 prod-smoke.log
+.netlify

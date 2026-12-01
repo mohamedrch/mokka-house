@@ -12,7 +12,9 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "seed:keep": "tsx src/seed/run.ts --keep",
-    "seed:admin": "tsx src/seed/run.ts --admin"
+    "seed:admin": "tsx src/seed/run.ts --admin",
+    "seed:remote": "tsx --env-file=.env.remote src/seed/run.ts --keep",
+    "seed:remote:admin": "tsx --env-file=.env.remote src/seed/run.ts --admin"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

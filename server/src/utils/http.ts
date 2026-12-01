@@ -30,7 +30,7 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
     return;
   }
   if (err instanceof multer.MulterError) {
-    const message = err.code === 'LIMIT_FILE_SIZE' ? 'Image is too large (max 8 MB)' : err.message;
+    const message = err.code === 'LIMIT_FILE_SIZE' ? 'Image is too large (max 4 MB)' : err.message;
     res.status(400).json({ error: message });
     return;
   }

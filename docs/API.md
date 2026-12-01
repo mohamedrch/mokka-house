@@ -1,7 +1,7 @@
 # Mokka House API
 
 Base URL: same origin as the site (`/api`) in production, `http://localhost:4000/api` in development
-(the Vite dev server proxies `/api` and `/uploads`).
+(the Vite dev server proxies `/api`).
 
 - Request/response bodies are JSON (except image upload and QR files).
 - Translatable fields use the shape `{ "fr": string, "en": string, "ar": string }` — written `L` below. `fr` is required where noted.
@@ -51,7 +51,7 @@ Everything the customer menu needs in one request (ETag + `must-revalidate`).
   "_id", "slug", "category": "<categoryId>",
   "name": L, "description": L, "ingredients": L, "badge": L,
   "allergens": ["gluten" | "dairy" | "eggs" | "nuts" | "peanuts" | "soy" | "sesame" | "caffeine"],
-  "image": { "url": "/uploads/…webp", "thumbUrl": "/uploads/…-thumb.webp" },
+  "image": { "url": "/api/media/…webp", "thumbUrl": "/api/media/…-thumb.webp" },
   "price": 28,                                   // MAD; equals the cheapest size when sizes exist
   "sizes": [{ "label": L, "price": 28 }],        // absolute prices
   "optionGroups": [{ "name": L, "kind": "single" | "multiple", "required": bool,
@@ -113,13 +113,13 @@ Product body:
 | PUT | `/api/admin/settings` | Full settings body: `name`, `tagline`, `description`, `logoUrl`, `address`, `city`, `phone`, `email`, `whatsapp`, `mapUrl`, `wifi`, `social`, `hours` (exactly 7 days), `languages` (must include `fr`), `defaultLanguage` (must be enabled), `currency` (3 letters), `timezone`. |
 
 ### Image upload
-`POST /api/admin/uploads` — `multipart/form-data` with `image` (JPEG/PNG/WebP/AVIF, ≤ 8 MB, ≥ 200 px) and
+`POST /api/admin/uploads` — `multipart/form-data` with `image` (JPEG/PNG/WebP/AVIF, ≤ 4 MB, ≥ 200 px) and
 `kind` = `product` | `logo`. The file is re-encoded to WebP (metadata stripped), resized (1400 px max; logos 600 px)
 and a thumbnail is created (480 px square crop; logos 240 px).
 
-`201 { "image": { "url": "/uploads/product-<uuid>.webp", "thumbUrl": "/uploads/product-<uuid>-thumb.webp", "width", "height" } }`
+`201 { "image": { "url": "/api/media/product-<uuid>.webp", "thumbUrl": "/api/media/product-<uuid>-thumb.webp", "width", "height" } }`
 
-Uploaded files are served from `/uploads/*` with a 1-year immutable cache.
+Images are stored in MongoDB (`media` collection) and served publicly from `GET /api/media/:name` with a 1-year immutable cache.
 
 ### QR codes
 

@@ -10,7 +10,6 @@ export default defineConfig({
     host: true,
     proxy: {
       '/api': { target: API, changeOrigin: true },
-      '/uploads': { target: API, changeOrigin: true },
     },
   },
   build: {

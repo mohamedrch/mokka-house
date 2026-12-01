@@ -10,9 +10,11 @@ const DEV_DEFAULT_EMAIL = 'admin@mokkahouse.test';
 const DEV_DEFAULT_PASSWORD = 'MokkaDemo-2026!';
 
 /** Creates or updates the admin account from ADMIN_EMAIL / ADMIN_PASSWORD. */
-export async function ensureAdmin(): Promise<{ email: string; created: boolean } | null> {
-  const email = (process.env.ADMIN_EMAIL || (env.isProd ? '' : DEV_DEFAULT_EMAIL)).trim().toLowerCase();
-  const password = process.env.ADMIN_PASSWORD || (env.isProd ? '' : DEV_DEFAULT_PASSWORD);
+export async function ensureAdmin(
+  creds: { email?: string; password?: string } = {},
+): Promise<{ email: string; created: boolean } | null> {
+  const email = (creds.email || process.env.ADMIN_EMAIL || (env.isProd ? '' : DEV_DEFAULT_EMAIL)).trim().toLowerCase();
+  const password = creds.password || process.env.ADMIN_PASSWORD || (env.isProd ? '' : DEV_DEFAULT_PASSWORD);
   if (!email || !password) {
     console.warn('[seed] ADMIN_EMAIL / ADMIN_PASSWORD not set — admin account not created.');
     return null;

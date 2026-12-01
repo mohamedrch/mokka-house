@@ -10,7 +10,6 @@ export default defineConfig({
       NODE_ENV: 'test',
       JWT_SECRET: 'test-secret-test-secret-test-secret-123',
       PUBLIC_MENU_URL: 'https://menu.mokkahouse.example',
-      UPLOAD_DIR: '.data/test-uploads',
     },
   },
 });

@@ -1,0 +1,40 @@
+# Netlify: static React build + Express API as a serverless function.
+[build]
+  command = "npm run build"
+  publish = "client/dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # mongodb-memory-server is only used for local dev/tests — don't download MongoDB in CI.
+  MONGOMS_DISABLE_POSTINSTALL = "1"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  # Native/binary packages are shipped as-is (built on Netlify's Linux image).
+  external_node_modules = ["sharp", "mongoose"]
+
+# API (and uploaded images under /api/media) → Express function
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+# Single-page app fallback (files that exist are served first)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"

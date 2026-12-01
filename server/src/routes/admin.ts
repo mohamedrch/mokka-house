@@ -65,7 +65,7 @@ adminRouter.put('/settings', async (req, res) => {
 /* ── Image uploads ─────────────────────────────────────────── */
 const upload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 8 * 1024 * 1024, files: 1 },
+  limits: { fileSize: 4 * 1024 * 1024, files: 1 }, // serverless hosts cap request bodies (~4.5–6 MB)
   fileFilter: (_req, file, cb) => {
     if (/^image\/(jpeg|png|webp|avif)$/.test(file.mimetype)) cb(null, true);
     else cb(new HttpError(400, 'Only JPEG, PNG, WebP or AVIF images are accepted'));

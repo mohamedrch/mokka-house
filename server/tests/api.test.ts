@@ -1,4 +1,3 @@
-import fs from 'node:fs';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import request from 'supertest';
 import sharp from 'sharp';
@@ -22,7 +21,6 @@ beforeAll(async () => {
 afterAll(async () => {
   await disconnectDatabase();
   await mongo.stop();
-  fs.rmSync('.data/test-uploads', { recursive: true, force: true });
 });
 
 describe('public menu', () => {
@@ -148,7 +146,7 @@ describe('admin: products', () => {
   it('uploads and optimizes an image', async () => {
     const png = await sharp({ create: { width: 900, height: 700, channels: 3, background: '#7a4b2a' } }).png().toBuffer();
     const res = await agent.post('/api/admin/uploads').attach('image', png, 'photo.png').field('kind', 'product').expect(201);
-    expect(res.body.image.url).toMatch(/^\/uploads\/product-.+\.webp$/);
+    expect(res.body.image.url).toMatch(/^\/api\/media\/product-.+\.webp$/);
     const file = await request(app).get(res.body.image.thumbUrl).expect(200);
     expect(file.headers['content-type']).toBe('image/webp');
   });

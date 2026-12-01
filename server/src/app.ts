@@ -7,11 +7,10 @@ import compression from 'compression';
 import cookieParser from 'cookie-parser';
 import morgan from 'morgan';
 import { env } from './config/env.js';
-import { publicRouter } from './routes/public.js';
+import { mediaRouter, publicRouter } from './routes/public.js';
 import { authRouter } from './routes/auth.js';
 import { adminRouter } from './routes/admin.js';
 import { errorHandler, notFound } from './utils/http.js';
-import { uploadDir } from './services/images.js';
 
 export function createApp() {
   const app = express();
@@ -42,12 +41,10 @@ export function createApp() {
     res.json({ status: 'ok', time: new Date().toISOString() });
   });
   app.use('/api/public', publicRouter);
+  app.use('/api/media', mediaRouter);
   app.use('/api/auth', authRouter);
   app.use('/api/admin', adminRouter);
   app.use('/api', notFound);
-
-  fs.mkdirSync(uploadDir(), { recursive: true });
-  app.use('/uploads', express.static(uploadDir(), { maxAge: '365d', immutable: true, fallthrough: false }));
 
   // Production: serve the built React app from the same origin (single deployable service).
   const clientDist = path.resolve(env.CLIENT_DIST_DIR);

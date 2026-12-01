@@ -15,12 +15,17 @@
     "test": "npm run test -w server",
     "typecheck": "npm run typecheck -w server && npm run typecheck -w client",
     "seed:keep": "npm run seed:keep -w server",
-    "seed:admin": "npm run seed:admin -w server"
+    "seed:admin": "npm run seed:admin -w server",
+    "seed:remote": "npm run seed:remote -w server",
+    "seed:remote:admin": "npm run seed:remote:admin -w server"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "serverless-http": "^3.2.0"
   }
 }

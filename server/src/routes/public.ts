@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { Category } from '../models/Category.js';
 import { Product } from '../models/Product.js';
 import { getSettings } from '../models/Settings.js';
+import { findMedia } from '../services/images.js';
 
 export const publicRouter = Router();
 
@@ -45,4 +46,18 @@ publicRouter.get('/menu', async (_req, res) => {
     categories,
     products,
   });
+});
+
+/** Uploaded images (stored in MongoDB). Names are content-unique, so they are cached forever. */
+export const mediaRouter = Router();
+
+mediaRouter.get('/:name', async (req, res) => {
+  const media = await findMedia(req.params.name);
+  if (!media) {
+    res.status(404).json({ error: 'Not found' });
+    return;
+  }
+  res.set('Cache-Control', 'public, max-age=31536000, immutable');
+  res.type(media.contentType);
+  res.send(Buffer.from((media.data as unknown as { buffer: ArrayBuffer }).buffer ?? media.data));
 });

@@ -29,7 +29,6 @@ const schema = z.object({
   PUBLIC_MENU_URL: z.preprocess(emptyToUndefined, z.string().trim().url().optional()),
   CORS_ORIGIN: z.preprocess(emptyToUndefined, z.string().trim().optional()),
   TRUST_PROXY: z.preprocess(emptyToUndefined, z.enum(['true', 'false']).default('false')),
-  UPLOAD_DIR: z.string().default('uploads'),
   CLIENT_DIST_DIR: z.string().default('../client/dist'),
 });
 
